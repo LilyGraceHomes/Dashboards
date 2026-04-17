@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lily's Mission Control — Accessories, Software &amp; First Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1419;
+    --paper: #f5f1e8;
+    --cream: #ebe4d1;
+    --blueprint: #1a3d5c;
+    --blueprint-light: #2e5f87;
+    --rust: #b8451f;
+    --rust-light: #d4602e;
+    --moss: #4a6741;
+    --gold: #b8893c;
+    --muted: #6b6558;
+    --grid: rgba(26, 61, 92, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* Navigation pills */
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    margin: 0 -32px 48px;
+    padding: 16px 32px;
+    display: flex;
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    text-align: center;
+    border: 1px solid var(--ink);
+    border-right: none;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .tab:last-child { border-right: 1px solid var(--ink); }
+  .tab:hover { background: var(--cream); }
+  .tab.active { background: var(--ink); color: var(--paper); }
+
+  /* Header */
+  header {
+    border-top: 4px double var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 32px 0 24px;
+    margin-bottom: 48px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  h1 .amp {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--rust);
+  }
+
+  .subhead {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    margin-top: 8px;
+  }
+
+  /* Section */
+  .doc-section {
+    margin-bottom: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 36px;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin: 32px 0 12px;
+  }
+
+  p { margin-bottom: 16px; font-size: 15px; }
+
+  /* ================================ */
+  /* PART 1: ACCESSORIES */
+  /* ================================ */
+
+  .accessory-grid {
+    border: 1px solid var(--ink);
+    background: var(--cream);
+  }
+
+  .accessory {
+    display: grid;
+    grid-template-columns: 60px 1fr 220px 120px 120px;
+    gap: 24px;
+    padding: 24px;
+    border-bottom: 1px solid var(--ink);
+    align-items: center;
+  }
+
+  .accessory:last-child { border-bottom: none; }
+  .accessory:nth-child(even) { background: var(--paper); }
+
+  .acc-priority {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--blueprint);
+    opacity: 0.4;
+  }
+
+  .acc-priority.req { color: var(--rust); opacity: 1; }
+
+  .acc-content .acc-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .acc-tag.required { background: var(--rust); color: var(--paper); }
+  .acc-tag.recommended { background: var(--moss); color: var(--paper); }
+  .acc-tag.nice { background: var(--gold); color: var(--ink); }
+
+  .acc-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .acc-why {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .acc-product {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .acc-product strong {
+    font-weight: 700;
+    color: var(--blueprint);
+  }
+
+  .acc-price {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    text-align: right;
+  }
+
+  .acc-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-decoration: none;
+    padding: 8px 12px;
+    border: 1px solid var(--rust);
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .acc-link:hover {
+    background: var(--rust);
+    color: var(--paper);
+  }
+
+  .cost-summary {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .cost-block .cost-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .cost-block .cost-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .cost-block .cost-detail {
+    font-size: 12px;
+    color: var(--cream);
+    margin-top: 8px;
+  }
+
+  /* ================================ */
+  /* PART 2: SOFTWARE */
+  /* ================================ */
+
+  .sw-phase {
+    margin-bottom: 48px;
+    border: 1px solid var(--ink);
+    background: var(--cream);
+    padding: 32px;
+  }
+
+  .sw-phase-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+  }
+
+  .sw-phase-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  .sw-item {
+    display: grid;
+    grid-template-columns: 28px 1fr 160px;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--muted);
+    align-items: start;
+  }
+
+  .sw-item:last-child { border-bottom: none; }
+
+  .sw-check {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--ink);
+    margin-top: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+    background: var(--paper);
+    transition: all 0.2s;
+  }
+
+  .sw-check.done {
+    background: var(--moss);
+    border-color: var(--moss);
+    position: relative;
+  }
+  .sw-check.done::after {
+    content: '✓';
+    color: var(--paper);
+    font-weight: 900;
+    font-size: 14px;
+    position: absolute;
+    top: -2px;
+    left: 3px;
+  }
+
+  .sw-item.done .sw-name { text-decoration: line-through; opacity: 0.5; }
+
+  .sw-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+
+  .sw-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .sw-note strong { color: var(--ink); font-weight: 500; }
+
+  .sw-note a {
+    color: var(--rust);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust);
+  }
+
+  .sw-cost {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-align: right;
+    padding: 4px 10px;
+    border: 1px solid var(--muted);
+    height: fit-content;
+  }
+
+  .sw-cost.free {
+    background: var(--moss);
+    color: var(--paper);
+    border-color: var(--moss);
+    font-weight: 700;
+  }
+
+  .sw-cost.student {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ================================ */
+  /* PART 3: LILY'S BRIEF */
+  /* ================================ */
+
+  .brief {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brief::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(245,241,232,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,241,232,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .brief-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .brief-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .brief-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 56px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .brief-lede {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--cream);
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+
+  .brief-sections {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .brief-block h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--blueprint-light);
+  }
+
+  .brief-block ul {
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cream);
+  }
+
+  .brief-block li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.1);
+  }
+
+  .brief-block li:last-child { border-bottom: none; }
+
+  .brief-block strong {
+    color: var(--paper);
+    font-weight: 500;
+    font-family: 'Fraunces', serif;
+  }
+
+  .brief-block .highlight {
+    color: #f0c778;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Classroom etiquette */
+  .etiquette {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink);
+  }
+
+  .etq-block {
+    padding: 24px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .etq-block:nth-child(2n) { border-right: none; }
+  .etq-block:nth-last-child(-n+2) { border-bottom: none; }
+
+  .etq-block h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .etq-block p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .accessory { grid-template-columns: 1fr; text-align: left; gap: 12px; }
+    .acc-price { text-align: left; }
+    .cost-summary, .brief-sections { grid-template-columns: 1fr; gap: 24px; }
+    .etiquette { grid-template-columns: 1fr; }
+    .etq-block { border-right: none; }
+    .sw-item { grid-template-columns: 24px 1fr; }
+    .sw-cost { grid-column: 2; text-align: left; width: fit-content; }
+    .brief-title { font-size: 40px; }
+    nav.tabs { flex-direction: column; }
+    .tab { border-right: 1px solid var(--ink); border-bottom: none; }
+    .tab:last-child { border-bottom: 1px solid var(--ink); }
+    .container { padding: 24px 16px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ========= HEADER ========= -->
+  <header>
+    <div class="header-top">
+      <span>Lily Horton · Interior Architecture</span>
+      <span>May 10, 2026 Start</span>
+      <span>Mission Control v1.0</span>
+    </div>
+    <h1>Beyond the laptop <span class="amp">—</span><br/>Everything else she'll need</h1>
+    <div class="subhead">Accessories · Software licenses · First-week playbook · Lily's brief</div>
+  </header>
+
+  <!-- ========= NAV TABS ========= -->
+  <nav class="tabs">
+    <a href="#accessories" class="tab">01 · Accessories</a>
+    <a href="#software" class="tab">02 · Software Setup</a>
+    <a href="#lily" class="tab">03 · Lily's Brief</a>
+    <a href="#first-week" class="tab">04 · First Week</a>
+  </nav>
+
+  <!-- ================================ -->
+  <!-- PART 1: ACCESSORIES -->
+  <!-- ================================ -->
+  <section class="doc-section" id="accessories">
+    <div class="section-header">
+      <span class="section-number">01 /</span>
+      <h2>Accessories &amp; peripherals</h2>
+    </div>
+
+    <p style="max-width: 780px; font-size: 16px; margin-bottom: 32px;">
+      The orientation sheet mandates three items: a three-button mouse, a 6-ft 4K HDMI cable, and an HDMI adapter if her laptop lacks the port. These are non-negotiable — Rhino and Revit literally require middle-click for navigation, and studio desks have HDMI outputs for the large shared monitors. Everything else here is ranked by how much it improves her studio life. Order the required items the same day you order her laptop so they arrive together.
+    </p>
+
+    <div class="accessory-grid">
+
+      <div class="accessory">
+        <div class="acc-priority req">01</div>
+        <div class="acc-content">
+          <span class="acc-tag required">Required</span>
+          <div class="acc-name">Logitech MX Master 3S</div>
+          <div class="acc-why">The professional standard for CAD. Genuine middle-click wheel is essential for Rhino and Revit orbit navigation. 8K DPI tracking works even on glass studio desks. 70-day battery per charge.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Model:</strong> 910-006556 (Graphite)<br/>
+          <strong>Verify:</strong> Student discount via Logitech ID
+        </div>
+        <div class="acc-price">$79<br/><span style="font-size:11px; font-weight:400; color:var(--muted);">w/ student 20%</span></div>
+        <a class="acc-link" href="https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006556" target="_blank">Logitech →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority req">02</div>
+        <div class="acc-content">
+          <span class="acc-tag required">Required</span>
+          <div class="acc-name">Anker 6-ft HDMI 2.1 Ultra-High-Speed Cable</div>
+          <div class="acc-why">Handles 4K at 120 Hz. The orientation sheet specifies "6-foot 4K HDMI cable." Don't overpay — cables are commoditized. Anker's lifetime warranty matters more than spec-sheet marketing.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Type:</strong> HDMI 2.1, 48 Gbps<br/>
+          <strong>Length:</strong> 6 ft (1.8 m)
+        </div>
+        <div class="acc-price">$13</div>
+        <a class="acc-link" href="https://www.amazon.com/Anker-Ultra-High-Speed-Certified-Supports/dp/B0BPS5MKHG" target="_blank">Amazon →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority req">03</div>
+        <div class="acc-content">
+          <span class="acc-tag required">Required (maybe)</span>
+          <div class="acc-name">HDMI Adapter</div>
+          <div class="acc-why">Sheet says "if needed." The Legion Pro 7i has native HDMI 2.1, so she will NOT need this adapter. ASUS ProArt and some ultrabooks lack HDMI — if she ends up with one of those, order the CalDigit USB-C to HDMI.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Only if:</strong> Laptop lacks HDMI<br/>
+          <strong>Legion Pro 7i:</strong> Skip this
+        </div>
+        <div class="acc-price">$0<br/><span style="font-size:11px; font-weight:400; color:var(--muted);">for Legion</span></div>
+        <a class="acc-link" href="https://www.caldigit.com/usb-c-to-hdmi-2-1-adapter/" target="_blank">CalDigit →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">04</div>
+        <div class="acc-content">
+          <span class="acc-tag recommended">Strongly Recommended</span>
+          <div class="acc-name">Dell UltraSharp U2725QE 27" 4K USB-C Monitor</div>
+          <div class="acc-why">Sheet notes "most studio desks are equipped with a large monitor." For home use, this is the current 2026 refresh of the gold-standard creator monitor. 4K, 100% sRGB, 98% DCI-P3, USB-C hub (single cable for power + display + data), Ethernet passthrough.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Model:</strong> U2725QE (2026 refresh)<br/>
+          <strong>Ports:</strong> USB-C, HDMI 2.1, DP 2.1, RJ45
+        </div>
+        <div class="acc-price">$569<br/><span style="font-size:11px; font-weight:400; color:var(--muted);">w/ student 10%</span></div>
+        <a class="acc-link" href="https://www.dell.com/en-us/shop/accessories/apd/210-bmex" target="_blank">Dell →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">05</div>
+        <div class="acc-content">
+          <span class="acc-tag recommended">Strongly Recommended</span>
+          <div class="acc-name">3-Year Lenovo Premium Care Plus</div>
+          <div class="acc-why">Accidental damage coverage + on-site service. For a $2,400 laptop in a studio with coffee, paint, and X-Acto knives, this pays for itself the first spill. Add at checkout with the laptop — cannot be added after.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Coverage:</strong> Accidental damage<br/>
+          <strong>Duration:</strong> 3 years, on-site
+        </div>
+        <div class="acc-price">$229</div>
+        <a class="acc-link" href="https://www.lenovo.com/us/en/services/laptop-protection/premium-care-plus/" target="_blank">Lenovo →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">06</div>
+        <div class="acc-content">
+          <span class="acc-tag recommended">Recommended</span>
+          <div class="acc-name">Peak Design Everyday Backpack 20L</div>
+          <div class="acc-why">Dedicated laptop sleeve (fits 16"), modular interior dividers for drafting supplies, weatherproof shell. The 20L size is right for studio — the 30L is overkill. Lifetime warranty. Used daily by working architects.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Size:</strong> 20L (fits 16" laptop)<br/>
+          <strong>Color:</strong> Black / Bone / Midnight
+        </div>
+        <div class="acc-price">$179</div>
+        <a class="acc-link" href="https://www.peakdesign.com/products/everyday-backpack" target="_blank">Peak Design →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">07</div>
+        <div class="acc-content">
+          <span class="acc-tag recommended">Recommended</span>
+          <div class="acc-name">Rain Design mStand Laptop Stand</div>
+          <div class="acc-why">Elevates screen to eye level during long rendering sessions, improves thermal airflow, reduces neck strain. Aluminum, unmoving, basically indestructible. Legion Pro 7i runs cooler and quieter on a stand.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Material:</strong> Single-piece aluminum<br/>
+          <strong>Supports:</strong> Up to 20 lb laptop
+        </div>
+        <div class="acc-price">$49</div>
+        <a class="acc-link" href="https://www.raindesigninc.com/mstand.html" target="_blank">Rain Design →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">08</div>
+        <div class="acc-content">
+          <span class="acc-tag nice">Nice-to-Have</span>
+          <div class="acc-name">Wacom Intuos Pro Small</div>
+          <div class="acc-why">Hand-drawing in Photoshop, Procreate (via iPad workflow), or direct sketching in Rhino. Not required but elevates concept work enormously. The Small size matches a 16" laptop perfectly in a backpack.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Model:</strong> PTH-460 (Small)<br/>
+          <strong>Pen:</strong> 8192 pressure levels
+        </div>
+        <div class="acc-price">$249<br/><span style="font-size:11px; font-weight:400; color:var(--muted);">student ~$200</span></div>
+        <a class="acc-link" href="https://estore.wacom.com/en-us/wacom-intuos-pro-small-pth460.html" target="_blank">Wacom →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">09</div>
+        <div class="acc-content">
+          <span class="acc-tag nice">Nice-to-Have</span>
+          <div class="acc-name">Thermaltake Massive 20 RGB Cooling Pad</div>
+          <div class="acc-why">Gaming laptops throttle under sustained V-Ray/Enscape rendering. A $40 cooling pad can drop sustained temps by 5-10°C, which translates directly into faster renders and longer GPU lifespan. Worth it by year two.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Fan size:</strong> 200 mm<br/>
+          <strong>USB-powered:</strong> No external power
+        </div>
+        <div class="acc-price">$40</div>
+        <a class="acc-link" href="https://www.amazon.com/Thermaltake-Notebook-Cooler-CL-N014-PL12SW-A/dp/B07M85N4LR" target="_blank">Amazon →</a>
+      </div>
+
+      <div class="accessory">
+        <div class="acc-priority">10</div>
+        <div class="acc-content">
+          <span class="acc-tag nice">Nice-to-Have</span>
+          <div class="acc-name">Samsung T9 Portable SSD 2TB</div>
+          <div class="acc-why">Project backups. The first time a Revit file corrupts on deadline is the last time you don't have backups. USB-C 3.2 Gen 2x2 at 2,000 MB/s. Small enough for the laptop sleeve.</div>
+        </div>
+        <div class="acc-product">
+          <strong>Capacity:</strong> 2 TB (or 1 TB)<br/>
+          <strong>Speed:</strong> 2,000 MB/s sustained
+        </div>
+        <div class="acc-price">$199</div>
+        <a class="acc-link" href="https://www.samsung.com/us/computing/memory-storage/portable-solid-state-drives/portable-ssd-t9-usb-3-2-2tb-black-mu-pg2t0b-am/" target="_blank">Samsung →</a>
+      </div>
+
+    </div>
+
+    <div class="cost-summary">
+      <div class="cost-block">
+        <div class="cost-label">Essentials only</div>
+        <div class="cost-value">$92</div>
+        <div class="cost-detail">Mouse + HDMI cable. Order same day as laptop.</div>
+      </div>
+      <div class="cost-block">
+        <div class="cost-label">Recommended stack</div>
+        <div class="cost-value">$890</div>
+        <div class="cost-detail">Above + warranty + monitor + backpack + stand. Covers her through senior year.</div>
+      </div>
+      <div class="cost-block">
+        <div class="cost-label">Full professional kit</div>
+        <div class="cost-value">$1,378</div>
+        <div class="cost-detail">Everything including Wacom tablet, cooling pad, external SSD.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- PART 2: SOFTWARE SETUP -->
+  <!-- ================================ -->
+  <section class="doc-section" id="software">
+    <div class="section-header">
+      <span class="section-number">02 /</span>
+      <h2>Software setup checklist</h2>
+    </div>
+
+    <p style="max-width: 780px; font-size: 16px; margin-bottom: 32px;">
+      Do this the weekend after the laptop arrives, before the first day of class. Everything below is either free with her university email or deeply discounted with student verification. If she follows this list, she'll arrive to week one with every tool her professors expect. Click the checkbox as she completes each item.
+    </p>
+
+    <!-- PHASE 1: DAY ONE -->
+    <div class="sw-phase">
+      <div class="sw-phase-label">Phase 01 · Unboxing Day</div>
+      <div class="sw-phase-title">First hour after powering on</div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Windows 11 Pro initial setup</div>
+          <div class="sw-note">Sign in with a Microsoft account she'll use for four years (not a throwaway email). Skip Copilot+ setup for now — she can enable later. Turn OFF ad personalization, diagnostic data to "required," location for non-essential apps OFF. <strong>Critical:</strong> create a local admin password and store it in a password manager (see next step).</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Install a password manager</div>
+          <div class="sw-note"><strong>1Password Student</strong> — free for college students with a .edu email for as long as she's enrolled. Set up before doing anything else; she'll need it for the next 10 software installations. <a href="https://www.1password.com/students" target="_blank">1password.com/students</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Windows updates + NVIDIA Studio driver</div>
+          <div class="sw-note">Run Windows Update until fully current. Then install the latest <strong>NVIDIA Studio Driver</strong> (not Game Ready) — Studio drivers are optimized for Revit, Rhino, and Adobe apps. Download from nvidia.com/drivers, choose Studio. <a href="https://www.nvidia.com/en-us/drivers/" target="_blank">nvidia.com/drivers</a></div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Enable BitLocker disk encryption</div>
+          <div class="sw-note">Windows 11 Pro includes BitLocker. Critical if the laptop is ever lost or stolen on campus. Settings → Privacy &amp; security → Device encryption → Turn on. Save the recovery key to her Microsoft account AND print a paper copy.</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Set up OneDrive or Google Drive sync</div>
+          <div class="sw-note">University of Arkansas students get <strong>Microsoft 365 + 1TB OneDrive free</strong> with their university email. This is her backup safety net. Sign in from the Office 365 app, enable folder protection for Desktop, Documents, and Pictures. Autodesk files should NOT be stored on OneDrive — see Phase 02.</div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: ARCHITECTURE SOFTWARE -->
+    <div class="sw-phase">
+      <div class="sw-phase-label">Phase 02 · Design software</div>
+      <div class="sw-phase-title">Her core architecture toolkit</div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Autodesk Education — Revit, AutoCAD, 3ds Max</div>
+          <div class="sw-note">Create an Autodesk Education account with her Arkansas email. Free 3-year license for ALL Autodesk software (this would cost $2,155/year commercially per product). Download Autodesk Access, then install Revit 2026 first. <strong>File location:</strong> save Revit projects to a LOCAL folder (not OneDrive). Revit cloud-sync causes corruption. <a href="https://www.autodesk.com/education/edu-software/overview" target="_blank">autodesk.com/education</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Rhinoceros 8 — student license</div>
+          <div class="sw-note">One-time $195 purchase for the full Rhino 8 (Windows) education license — no subscription, lifetime use. Cheaper than any alternative and the school likely standardizes on this. Includes Grasshopper (parametric design) built-in. <a href="https://www.rhino3d.com/sales/north-america/united-states/" target="_blank">rhino3d.com/students</a></div>
+        </div>
+        <div class="sw-cost student">$195 · lifetime</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Adobe Creative Cloud — All Apps Student plan</div>
+          <div class="sw-note">$19.99/month for the first year, $29.99 after (60% off regular). Gives her Photoshop, Illustrator, InDesign, Premiere, After Effects — essentially every Adobe tool. InDesign is what she'll use for portfolio layouts, Photoshop for post-production on renders. <a href="https://www.adobe.com/creativecloud/buy/students.html" target="_blank">adobe.com/creativecloud/students</a></div>
+        </div>
+        <div class="sw-cost student">$20/mo · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Enscape — real-time rendering</div>
+          <div class="sw-note">Free educational license for as long as she's enrolled. Installs as a plugin inside Revit, Rhino, and SketchUp. This is what she'll use for her first photoreal renderings — far easier than V-Ray for beginners. Request license with school email. <a href="https://enscape3d.com/educational-license/" target="_blank">enscape3d.com/education</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">V-Ray — free education license</div>
+          <div class="sw-note">Free 1-year renewable student license from Chaos Group. Install after Enscape — V-Ray is more powerful but has a steeper learning curve. She probably won't need it until sophomore year, but install early to have it ready. <a href="https://www.chaos.com/education" target="_blank">chaos.com/education</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">SketchUp Pro — free with education</div>
+          <div class="sw-note">Some professors prefer SketchUp for quick conceptual modeling. Trimble gives it free to students. Even if she primarily uses Rhino, she may need it for a studio critique. <a href="https://www.sketchup.com/plans-and-pricing/sketchup-for-higher-education" target="_blank">sketchup.com/education</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Twinmotion — real-time archviz</div>
+          <div class="sw-note">Free student license from Epic Games. Competitor to Enscape, uses Unreal Engine under the hood. Install it; try both Enscape and Twinmotion for the first semester to see which her professors prefer. <a href="https://www.twinmotion.com/en-US/download" target="_blank">twinmotion.com</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+    </div>
+
+    <!-- PHASE 3: UTILITY -->
+    <div class="sw-phase">
+      <div class="sw-phase-label">Phase 03 · Productivity &amp; utility</div>
+      <div class="sw-phase-title">The workflow layer</div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Microsoft 365 for Education</div>
+          <div class="sw-note">Free for University of Arkansas students — includes Word, Excel, PowerPoint, Outlook, Teams, plus 1TB OneDrive. Sign in with her Arkansas email to activate. <a href="https://www.microsoft.com/en-us/education/products/office" target="_blank">microsoft.com/education</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Notion — free for students</div>
+          <div class="sw-note">Free Plus plan for students. For class notes, project tracking, mood boards, reading lists. Many architecture students use Notion for their portfolio research and progress journals. <a href="https://www.notion.com/product/notion-for-education" target="_blank">notion.com/students</a></div>
+        </div>
+        <div class="sw-cost free">Free · edu</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Zotero — reference management</div>
+          <div class="sw-note">Free, open-source. For citing sources in essays and research papers. Architecture has a lot of theory coursework that benefits from proper citation management. Syncs with Word via plugin. <a href="https://www.zotero.org/" target="_blank">zotero.org</a></div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">7-Zip or WinRAR</div>
+          <div class="sw-note">Architecture files come in zipped bundles constantly (texture libraries, family files, reference images). 7-Zip is free and handles every format. Install, set as default for .zip, .rar, .7z.</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Logitech Options+ (for mouse)</div>
+          <div class="sw-note">Customizes the MX Master 3S buttons per-application. Critical setup: map the side thumb buttons to "orbit" in Rhino and "Pan" in Revit. Takes 15 minutes; saves years of hand strain.</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Windows File History + external backup</div>
+          <div class="sw-note">Control Panel → System &amp; Security → File History. Point it at the Samsung T9 external SSD. Set to back up every hour. This plus OneDrive = belt-and-suspenders backup. First time her thesis file corrupts, she'll thank you.</div>
+        </div>
+        <div class="sw-cost free">Free · built-in</div>
+      </div>
+    </div>
+
+    <!-- PHASE 4: POLISH -->
+    <div class="sw-phase">
+      <div class="sw-phase-label">Phase 04 · Polish &amp; personalization</div>
+      <div class="sw-phase-title">Make it hers</div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Install a font manager</div>
+          <div class="sw-note"><strong>FontBase</strong> (free) or <strong>Typeface</strong> for Windows. Interior architecture involves typography choices for presentations and portfolios. Organized fonts = faster work. Start with Adobe Fonts (included in Creative Cloud) and Google Fonts.</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">PowerToys (Microsoft)</div>
+          <div class="sw-note">Free Microsoft utility. FancyZones lets her set up custom window layouts (side-by-side Revit + Rhino + reference image). Color Picker grabs hex codes from any screen. A hidden gem. Install from Microsoft Store.</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Lenovo Vantage + Legion Space</div>
+          <div class="sw-note">Pre-installed on Legion laptops. Use Vantage for driver updates (DO use this — it catches updates Windows Update misses). Set Legion Space performance profile to "Balanced" for coursework, "Performance" for rendering. Disable the RGB keyboard lighting patterns to avoid distraction in studio.</div>
+        </div>
+        <div class="sw-cost free">Free · pre-installed</div>
+      </div>
+
+      <div class="sw-item" onclick="toggleCheck(this)">
+        <div class="sw-check"></div>
+        <div>
+          <div class="sw-name">Calibrate the display</div>
+          <div class="sw-note">Windows has a built-in display calibration wizard (search "Calibrate display color"). Run this once after everything else is installed. For even better color accuracy later, consider a <strong>Datacolor SpyderX Pro</strong> ($169) — overkill for year one, worth it by year two when she's making paint and fabric decisions from renders.</div>
+        </div>
+        <div class="sw-cost free">Free</div>
+      </div>
+    </div>
+
+    <p style="max-width: 780px; font-size: 14px; color: var(--muted); margin-top: 24px; padding: 16px 20px; border-left: 3px solid var(--rust); background: var(--cream);">
+      <strong style="color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">Total software cost:</strong> ~$335 for the full first year ($195 Rhino + $240 Adobe CC for 12 months). Everything else on this list is free with her student status. Compare to $5,000+/year if she paid commercial rates for the same tools.
+    </p>
+  </section>
+
+  <!-- ================================ -->
+  <!-- PART 3: LILY'S BRIEF -->
+  <!-- ================================ -->
+  <section class="doc-section" id="lily">
+    <div class="section-header">
+      <span class="section-number">03 /</span>
+      <h2>For Lily, directly</h2>
+    </div>
+
+    <p style="max-width: 780px; font-size: 16px; margin-bottom: 32px;">
+      A condensed version to forward or screenshot. Everything she needs to know — no more, no less.
+    </p>
+
+    <div class="brief">
+      <div class="brief-content">
+        <div class="brief-meta">⬤ For Lily · Pre-term checklist</div>
+        <div class="brief-title">Your laptop, your tools, your first week.</div>
+        <div class="brief-lede">
+          The short version: you're getting a serious machine that can run every piece of software Fay Jones will throw at you for the next four years. Here's what you need to know, in plain terms.
+        </div>
+
+        <div class="brief-sections">
+          <div class="brief-block">
+            <h4>The laptop</h4>
+            <ul>
+              <li><strong>Lenovo Legion Pro 7i</strong><br/><span class="highlight">RTX 5080 · 32 GB RAM · Win 11 Pro</span></li>
+              <li>Heavier than a MacBook (6 lbs). Plan for a real backpack, not a tote.</li>
+              <li>Battery: ~3 hours under load, 6-7 hours web browsing. Bring the charger to studio.</li>
+              <li>Don't eat over the keyboard.</li>
+            </ul>
+          </div>
+
+          <div class="brief-block">
+            <h4>Before class starts</h4>
+            <ul>
+              <li><strong>Get the mouse first.</strong> Rhino and Revit won't work right without a proper 3-button mouse.</li>
+              <li>Sign up for <strong>Autodesk Education</strong> before anything else. You get Revit free for 3 years.</li>
+              <li>Install Rhino 8 ($195 one-time, lifetime).</li>
+              <li>Adobe Creative Cloud student plan is $20/month — worth it.</li>
+              <li>Turn on <strong>BitLocker</strong> and set up backups. Your thesis file WILL try to die someday.</li>
+            </ul>
+          </div>
+
+          <div class="brief-block">
+            <h4>Day one of studio</h4>
+            <ul>
+              <li>Arrive with laptop <strong>fully charged</strong> and <strong>Revit already installed</strong>.</li>
+              <li>Bring the <strong>HDMI cable</strong> and mouse. Studio desks have monitors you'll plug into.</li>
+              <li>Ask your professor which <strong>Revit version</strong> the class is using (they'll sometimes be one year behind the latest).</li>
+              <li>Save your work to a <strong>local folder</strong>, not OneDrive. Sync back up nightly.</li>
+              <li>If you forget your charger, a classmate will save you — but don't make it a habit.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Studio etiquette — the things nobody tells you</h3>
+
+    <div class="etiquette">
+      <div class="etq-block">
+        <h4>Your laptop is a desktop</h4>
+        <p>Most Interior Architecture students treat their studio laptop as a semi-permanent desktop. You'll leave it set up at your studio desk for most of the semester, only carrying it home on weekends. This is normal. Invest in a decent lock or make friends with your studio neighbor.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4>Render overnight, not in class</h4>
+        <p>V-Ray and Enscape renders can take hours. Start them before bed, not during a crit. Your laptop will run hot and loud — don't be the person whose cooling fans drown out the professor's review. Set rendering to happen after studio hours.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4>Back up obsessively</h4>
+        <p>Revit corruption is a genuine thing. The "central file" versus "local file" distinction matters. Save incrementally with version numbers (<code style="font-family: JetBrains Mono, monospace; font-size: 12px;">ProjectName_v23.rvt</code>). When in doubt, duplicate the file before trying something risky. A week of work gone is not a learning experience you need.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4>Ask before you download</h4>
+        <p>Professors will assign specific plugin versions, texture libraries, or family files. Don't download random free stuff online — some are riddled with malware targeting architecture students specifically (Revit families are a common vector). Only use sources your professor recommends.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4>Keep shortcuts learnable</h4>
+        <p>Rhino has a command line. Revit has keyboard shortcuts. You will feel slow for six weeks, then suddenly fast. Don't reconfigure everything day one — learn the defaults first, customize only after you understand what you're changing.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4>Get to know the tech help desk</h4>
+        <p>Fay Jones has dedicated IT support at 120 Vol Walker Hall. Say hi in week one, know where they are, know their hours. When your laptop won't connect to the plotter at 11:47 PM the night before a review, they're not going to be there — but in week one, they can show you how to set it up right the first time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- PART 4: FIRST WEEK -->
+  <!-- ================================ -->
+  <section class="doc-section" id="first-week">
+    <div class="section-header">
+      <span class="section-number">04 /</span>
+      <h2>First-week playbook</h2>
+    </div>
+
+    <p style="max-width: 780px; font-size: 16px; margin-bottom: 32px;">
+      The week of May 10-16. If the laptop and software setup went per plan, this week is about avoiding the predictable first-semester mistakes.
+    </p>
+
+    <div class="etiquette">
+      <div class="etq-block" style="background: var(--cream);">
+        <h4 style="color: var(--rust);">Monday · May 10</h4>
+        <p><strong>Day one:</strong> Show up early. Confirm printing/plotting access — the school's Windows Pro requirement is specifically for the plotter network. If her laptop doesn't see the plotter, go to IT same day. Don't wait until week two when everyone is printing for their first review.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4 style="color: var(--rust);">Tuesday · May 11</h4>
+        <p><strong>Software check:</strong> Confirm her Revit version matches what the class is using. If not, uninstall and reinstall correct version from Autodesk Access before any class work begins. Test Enscape inside Revit — make a quick 30-second render of the sample model to verify GPU is recognized.</p>
+      </div>
+
+      <div class="etq-block" style="background: var(--cream);">
+        <h4 style="color: var(--rust);">Wednesday · May 12</h4>
+        <p><strong>Backup protocol:</strong> Configure Windows File History pointed at her external SSD. Set it to hourly. Also verify OneDrive is syncing non-Autodesk files. By end of week one, she should have one triple-redundant backup workflow, not zero.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4 style="color: var(--rust);">Thursday · May 13</h4>
+        <p><strong>Meet the IT desk:</strong> Walk over to the Fay Jones IT help desk at 120 Vol Walker Hall. Introduce herself. Ask what common issues they see in week one and how to avoid them. This 10-minute conversation saves hours later.</p>
+      </div>
+
+      <div class="etq-block" style="background: var(--cream);">
+        <h4 style="color: var(--rust);">Friday · May 14</h4>
+        <p><strong>First renderings:</strong> Before the weekend, run a test render in Enscape AND V-Ray using a sample Revit project. This tells her two things: whether her GPU is being used (check Task Manager while rendering — GPU should hit 80%+), and approximately how long renders take. She'll reference these numbers for the rest of the semester.</p>
+      </div>
+
+      <div class="etq-block">
+        <h4 style="color: var(--rust);">Saturday · May 15</h4>
+        <p><strong>Portfolio architecture:</strong> Create her portfolio folder structure now, not in four years. Suggested: <code style="font-family: JetBrains Mono, monospace; font-size: 12px;">/Portfolio/YYYY-Project-Name/01_Drawings /02_Models /03_Renders /04_Process</code>. Her future self will thank her when she's applying for her first internship.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mission Control · Built for Lily's Interior Architecture build</span>
+    <span>Check your progress · Click boxes to mark complete</span>
+  </footer>
+
+</div>
+
+<script>
+  // Simple checklist persistence
+  const STORAGE_KEY = 'lily_software_checklist_v1';
+  let checklist = {};
+
+  function loadChecklist() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      checklist = raw ? JSON.parse(raw) : {};
+      document.querySelectorAll('.sw-item').forEach((item, i) => {
+        if (checklist[i]) {
+          item.classList.add('done');
+          item.querySelector('.sw-check').classList.add('done');
+        }
+      });
+    } catch(e) {}
+  }
+
+  function saveChecklist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist));
+  }
+
+  function toggleCheck(item) {
+    const items = Array.from(document.querySelectorAll('.sw-item'));
+    const idx = items.indexOf(item);
+    item.classList.toggle('done');
+    item.querySelector('.sw-check').classList.toggle('done');
+    checklist[idx] = item.classList.contains('done');
+    saveChecklist();
+  }
+
+  // Tab nav highlight
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Init
+  document.addEventListener('DOMContentLoaded', loadChecklist);
+</script>
+
+</body>
+</html>

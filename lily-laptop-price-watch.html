@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lily's Laptop Price Watch — Interior Architecture Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #0f1419;
+    --paper: #f5f1e8;
+    --cream: #ebe4d1;
+    --blueprint: #1a3d5c;
+    --blueprint-light: #2e5f87;
+    --rust: #b8451f;
+    --rust-light: #d4602e;
+    --moss: #4a6741;
+    --gold: #b8893c;
+    --line: #0f1419;
+    --muted: #6b6558;
+    --grid: rgba(26, 61, 92, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ========= HEADER ========= */
+  header {
+    border-top: 4px double var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 32px 0 24px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  h1 .ampersand {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--rust);
+    font-size: 1.1em;
+  }
+
+  .subhead {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    margin-top: 8px;
+  }
+
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .stat {
+    position: relative;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-value.accent { color: var(--rust); }
+  .stat-value.accent-blue { color: var(--blueprint); }
+
+  /* ========= SECTIONS ========= */
+  .section {
+    margin-bottom: 64px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ========= LAPTOP CARDS ========= */
+  .laptops {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 0;
+    border: 1px solid var(--ink);
+    background: var(--cream);
+  }
+
+  .laptop-card {
+    padding: 28px 24px;
+    border-right: 1px solid var(--ink);
+    position: relative;
+    transition: background 0.3s ease;
+  }
+
+  .laptop-card:last-child { border-right: none; }
+  .laptop-card:hover { background: var(--paper); }
+
+  .laptop-card.priority-1::before {
+    content: 'TOP PICK';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    background: var(--rust);
+    color: var(--paper);
+    padding: 4px 8px;
+  }
+
+  .rank {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 72px;
+    line-height: 0.8;
+    color: var(--blueprint);
+    opacity: 0.2;
+    margin-bottom: -40px;
+  }
+
+  .laptop-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .laptop-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .specs {
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+
+  .specs strong {
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    display: inline-block;
+    width: 48px;
+  }
+
+  .price-targets {
+    border-top: 1px dashed var(--muted);
+    border-bottom: 1px dashed var(--muted);
+    padding: 12px 0;
+    margin: 16px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .target-block .t-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .target-block .t-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .target-block.buy .t-value { color: var(--moss); }
+  .target-block.walk .t-value { color: var(--rust); }
+
+  .retailers {
+    margin-top: 16px;
+  }
+
+  .retailer-link {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--blueprint);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--grid);
+    transition: color 0.2s;
+  }
+
+  .retailer-link:hover {
+    color: var(--rust);
+  }
+
+  .retailer-link::before {
+    content: '→ ';
+    color: var(--rust);
+  }
+
+  /* ========= PRICE LOG ========= */
+  .log-controls {
+    background: var(--cream);
+    border: 1px solid var(--ink);
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1.5fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-field label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 10px 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--rust);
+    border-width: 2px;
+    padding: 9px 11px;
+  }
+
+  button.primary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 10px 20px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  button.primary:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+
+  button.secondary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid var(--muted);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  button.secondary:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  /* ========= LOG TABLE ========= */
+  .log-table-wrap {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--ink);
+    background: var(--cream);
+  }
+
+  tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--grid);
+    font-family: 'Fraunces', serif;
+  }
+
+  tbody td.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  tbody td.price { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+
+  tbody tr.status-buy { background: rgba(74, 103, 65, 0.08); }
+  tbody tr.status-watch { background: rgba(184, 137, 60, 0.06); }
+
+  .status-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    font-weight: 700;
+  }
+  .status-pill.buy { background: var(--moss); color: var(--paper); }
+  .status-pill.watch { background: var(--gold); color: var(--ink); }
+  .status-pill.pass { background: var(--muted); color: var(--paper); }
+
+  .empty-state {
+    padding: 64px 32px;
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ========= CHART ========= */
+  .chart-wrap {
+    background: var(--cream);
+    border: 1px solid var(--ink);
+    padding: 32px 24px 24px;
+    position: relative;
+  }
+
+  #priceChart {
+    max-height: 380px;
+  }
+
+  /* ========= SCHEDULE ========= */
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    border: 1px solid var(--ink);
+  }
+
+  .day-block {
+    padding: 20px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .day-block:last-child { border-right: none; }
+
+  .day-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--blueprint);
+    letter-spacing: -0.03em;
+  }
+
+  .day-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin: 8px 0;
+  }
+
+  .day-task {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* ========= ALERT BAR ========= */
+  .alert-bar {
+    background: var(--moss);
+    color: var(--paper);
+    padding: 20px 32px;
+    margin-bottom: 32px;
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  .alert-bar.active { display: block; }
+  .alert-bar.trigger { background: var(--rust); font-size: 16px; font-weight: 700; }
+
+  .alert-bar strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* ========= DECISION ENGINE ========= */
+  .decision-panel {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .decision-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(245,241,232,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,241,232,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .decision-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .decision-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .decision-verdict {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .decision-reasoning {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream);
+  }
+
+  /* ========= FOOTER ========= */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ========= UTILS ========= */
+  .inline-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--rust);
+    border-radius: 50%;
+    margin: 0 8px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 820px) {
+    .decision-content { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    h1 { font-size: 48px; }
+    .container { padding: 24px 16px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="header-top">
+      <span>Fay Jones School of Architecture + Design</span>
+      <span id="today-date">—</span>
+      <span>Summer Term Prep / May 10, 2026</span>
+    </div>
+    <h1>Lily's Laptop<br/><span class="ampersand">&amp;</span> Price Watch</h1>
+    <div class="subhead">Interior Architecture Build · Target window: $2,000 – $2,500 · Windows 11 Pro required</div>
+
+    <div class="summary-row">
+      <div class="stat">
+        <div class="stat-label">Days to Log</div>
+        <div class="stat-value" id="stat-entries">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Lowest Seen</div>
+        <div class="stat-value accent" id="stat-lowest">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Best Config</div>
+        <div class="stat-value accent-blue" id="stat-best-config" style="font-size:14px;line-height:1.2;">No entries yet</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Days to Order-By</div>
+        <div class="stat-value" id="stat-days-left">—</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ALERT BAR ============ -->
+  <div id="alertBar" class="alert-bar"></div>
+
+  <!-- ============ DECISION ENGINE ============ -->
+  <div class="decision-panel">
+    <div class="decision-content">
+      <div>
+        <div class="decision-label">⬤ Current Recommendation</div>
+        <div class="decision-verdict" id="decision-verdict">Keep Watching</div>
+        <div class="decision-reasoning" id="decision-reasoning">
+          Log at least 3 prices across different days before making a decision. Deeper discounts appear mid-week and around major sales events.
+        </div>
+      </div>
+      <div>
+        <div class="decision-label">⬤ Decision Rules</div>
+        <ul style="list-style: none; font-size: 13px; line-height: 1.9; color: var(--cream); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em;">
+          <li>→ Legion Pro 7i + RTX 5080 at $2,199 = <strong style="color:#90c77a; font-family: Fraunces, serif;">BUY</strong></li>
+          <li>→ Legion Pro 7i + RTX 5080 at $2,400 = <strong style="color:#e0c778; font-family: Fraunces, serif;">WATCH</strong></li>
+          <li>→ Legion Pro 5i + RTX 5070 Ti at $1,799 = <strong style="color:#90c77a; font-family: Fraunces, serif;">BUY (fallback)</strong></li>
+          <li>→ May 1 order-by: 4-7 days ships before May 10</li>
+          <li>→ May 10 hard deadline: classes start</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LAPTOPS ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">01 /</span>
+      <h2>Configurations we're tracking</h2>
+    </div>
+    <div class="laptops">
+
+      <div class="laptop-card priority-1">
+        <div class="rank">01</div>
+        <div class="laptop-name">Legion Pro 7i Gen 10</div>
+        <div class="laptop-sub">Lenovo · RTX 5080 · Win 11 Pro</div>
+        <div class="specs">
+          <div><strong>CPU</strong> Core Ultra 9 275HX</div>
+          <div><strong>GPU</strong> RTX 5080 — 16 GB</div>
+          <div><strong>RAM</strong> 32 GB DDR5 (upgradable)</div>
+          <div><strong>SSD</strong> 1 TB PCIe Gen 5</div>
+          <div><strong>SCRN</strong> 16" OLED 2.5K 240 Hz</div>
+        </div>
+        <div class="price-targets">
+          <div class="target-block buy">
+            <div class="t-label">Buy Below</div>
+            <div class="t-value">$2,199</div>
+          </div>
+          <div class="target-block walk">
+            <div class="t-label">Walk Above</div>
+            <div class="t-value">$2,500</div>
+          </div>
+        </div>
+        <div class="retailers">
+          <a class="retailer-link" href="https://www.lenovo.com/us/en/p/laptops/legion-laptops/legion-pro-series/legion-pro-7i-gen-10-16-inch-intel/len101g0039" target="_blank">Lenovo.com (ID.me student)</a>
+          <a class="retailer-link" href="https://www.amazon.com/Lenovo-Legion-Gaming-GeForce-Windows/dp/B0FKKBL4LH" target="_blank">Amazon (Win 11 Pro SKU)</a>
+          <a class="retailer-link" href="https://www.bestbuy.com/site/searchpage.jsp?st=lenovo+legion+pro+7i+rtx+5080" target="_blank">Best Buy</a>
+        </div>
+      </div>
+
+      <div class="laptop-card">
+        <div class="rank">02</div>
+        <div class="laptop-name">Legion Pro 5i Gen 10</div>
+        <div class="laptop-sub">Lenovo · RTX 5070 Ti · Win 11 Pro</div>
+        <div class="specs">
+          <div><strong>CPU</strong> Core Ultra 9 275HX</div>
+          <div><strong>GPU</strong> RTX 5070 Ti — 12 GB</div>
+          <div><strong>RAM</strong> 32 GB DDR5 (upgradable)</div>
+          <div><strong>SSD</strong> 2 TB (1TB+1TB)</div>
+          <div><strong>SCRN</strong> 16" OLED 2.5K 240 Hz</div>
+        </div>
+        <div class="price-targets">
+          <div class="target-block buy">
+            <div class="t-label">Buy Below</div>
+            <div class="t-value">$1,799</div>
+          </div>
+          <div class="target-block walk">
+            <div class="t-label">Walk Above</div>
+            <div class="t-value">$2,100</div>
+          </div>
+        </div>
+        <div class="retailers">
+          <a class="retailer-link" href="https://www.lenovo.com/us/en/p/laptops/legion-laptops/legion-pro-series/legion-pro-5i-gen-10-16-inch-intel/len101g0040" target="_blank">Lenovo.com (ID.me student)</a>
+          <a class="retailer-link" href="https://www.amazon.com/Lenovo-Legion-Pro-5i-2560x1600/dp/B0FGY9NS9Z" target="_blank">Amazon</a>
+          <a class="retailer-link" href="https://www.bestbuy.com/site/searchpage.jsp?st=lenovo+legion+pro+5i+gen+10+rtx+5070+ti" target="_blank">Best Buy</a>
+        </div>
+      </div>
+
+      <div class="laptop-card">
+        <div class="rank">03</div>
+        <div class="laptop-name">ProArt P16</div>
+        <div class="laptop-sub">ASUS · RTX 5070 · Win 11 Pro</div>
+        <div class="specs">
+          <div><strong>CPU</strong> Ryzen AI 9 HX 370</div>
+          <div><strong>GPU</strong> RTX 5070 — 8 GB</div>
+          <div><strong>RAM</strong> 32 GB LPDDR5X (soldered)</div>
+          <div><strong>SSD</strong> 2 TB</div>
+          <div><strong>SCRN</strong> 16" 4K OLED Pantone-validated</div>
+        </div>
+        <div class="price-targets">
+          <div class="target-block buy">
+            <div class="t-label">Buy Below</div>
+            <div class="t-value">$2,299</div>
+          </div>
+          <div class="target-block walk">
+            <div class="t-label">Walk Above</div>
+            <div class="t-value">$2,500</div>
+          </div>
+        </div>
+        <div class="retailers">
+          <a class="retailer-link" href="https://www.bestbuy.com/product/asus-proart-p16-16-3k-120hz-oled-touch-screen-laptop-copilot-pc-amd-ryzen-ai-9-hx-370-32gb-ram-rtx-5070-2tb-ssd-nano-black/JJGHGPS3ZS" target="_blank">Best Buy</a>
+          <a class="retailer-link" href="https://www.asus.com/us/laptops/for-creators/proart/proart-p16-h7606/where-to-buy/" target="_blank">ASUS.com</a>
+          <a class="retailer-link" href="https://www.bhphotovideo.com/c/search?q=asus+proart+p16+rtx+5070" target="_blank">B&amp;H Photo</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PRICE LOG INPUT ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">02 /</span>
+      <h2>Log today's price</h2>
+    </div>
+
+    <div class="log-controls">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Configuration</label>
+          <select id="in-config">
+            <option value="pro7i-5080">Legion Pro 7i / RTX 5080</option>
+            <option value="pro5i-5070ti">Legion Pro 5i / RTX 5070 Ti</option>
+            <option value="proart-5070">ASUS ProArt P16 / RTX 5070</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Retailer</label>
+          <select id="in-retailer">
+            <option>Lenovo.com</option>
+            <option>Lenovo.com (w/ student)</option>
+            <option>Amazon</option>
+            <option>Best Buy</option>
+            <option>ASUS.com</option>
+            <option>B&amp;H Photo</option>
+            <option>Newegg</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Price ($)</label>
+          <input type="number" id="in-price" placeholder="2399" step="1" min="0" />
+        </div>
+        <div class="form-field">
+          <label>Date</label>
+          <input type="text" id="in-date" readonly />
+        </div>
+        <button class="primary" onclick="addEntry()">Log it →</button>
+      </div>
+      <div style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.05em;">
+        Tip: Log once per day, ideally mid-morning and early evening. Lenovo pricing shifts throughout the day.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICE LOG TABLE ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">03 /</span>
+      <h2>Log history</h2>
+      <div style="margin-left:auto; display:flex; gap:8px;">
+        <button class="secondary" onclick="exportCSV()">Export CSV</button>
+        <button class="secondary" onclick="clearAll()">Clear log</button>
+      </div>
+    </div>
+
+    <div class="log-table-wrap">
+      <table id="log-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Configuration</th>
+            <th>Retailer</th>
+            <th>Price</th>
+            <th>vs. Target</th>
+            <th>Verdict</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="log-body">
+          <tr><td colspan="7" class="empty-state">No prices logged yet. Start by clicking a retailer link above and logging what you see.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ CHART ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">04 /</span>
+      <h2>Price over time</h2>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="priceChart"></canvas>
+    </div>
+  </section>
+
+  <!-- ============ 10-DAY SCHEDULE ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">05 /</span>
+      <h2>15-day watch plan · Apr 17 → May 1 order-by</h2>
+    </div>
+    <div class="schedule" id="schedule-grid"></div>
+  </section>
+
+  <!-- ============ TACTICS NOTE ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">06 /</span>
+      <h2>Discount stacking playbook</h2>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0; border: 1px solid var(--ink);">
+
+      <div style="padding:24px; border-right: 1px solid var(--ink); background: var(--cream);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px;">Step 01</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;">Verify student status first</div>
+        <div style="font-size: 13px; line-height: 1.5;">Go to Lenovo.com, create an account with Lily's university email, click the ID.me verification button. Takes 2 minutes. 5% auto-discount applies for a full year and stacks with sales.</div>
+      </div>
+
+      <div style="padding:24px; border-right: 1px solid var(--ink);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px;">Step 02</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;">Join My Lenovo Rewards</div>
+        <div style="font-size: 13px; line-height: 1.5;">Free program, earns 3-9% back in points on purchases plus free expedited shipping. On a $2,400 laptop that's $72-$216 in future-purchase credit.</div>
+      </div>
+
+      <div style="padding:24px; background: var(--cream);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px;">Step 03</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;">Check current eCoupons</div>
+        <div style="font-size: 13px; line-height: 1.5;">Visit lenovo.com/us/en/d/deals/lenovo-coupon-codes before every price check. Codes rotate daily. Lenovo only allows one coupon per order, so the student discount stacks but coupons don't stack with each other.</div>
+      </div>
+
+      <div style="padding:24px; border-right: 1px solid var(--ink); border-top: 1px solid var(--ink);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px;">Step 04</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;">Price-match Amazon</div>
+        <div style="font-size: 13px; line-height: 1.5;">If Amazon's Win 11 Pro SKU beats Lenovo's price after student discount, call 1-855-253-6686. Lenovo price-matches. You cannot combine price match with coupon codes, so compare total landed price.</div>
+      </div>
+
+      <div style="padding:24px; border-right: 1px solid var(--ink); border-top: 1px solid var(--ink);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px;">Step 05</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;">Check in cart, not on page</div>
+        <div style="font-size: 13px; line-height: 1.5;">Lenovo sometimes shows a higher price on the product page but a lower total in-cart after automatic discounts apply. Always confirm the actual cart total before logging.</div>
+      </div>
+
+      <div style="padding:24px; border-top: 1px solid var(--ink); background: var(--cream);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px;">Step 06</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;">Add Premium Care at checkout</div>
+        <div style="font-size: 13px; line-height: 1.5;">3-year accidental damage + on-site service runs $199-249. For a studio-environment laptop this pays for itself the first spill. Add it at checkout, not later.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Built for Carol · Lily's Interior Architecture Program</span>
+    <span id="version">v1.0 · data stored locally</span>
+  </footer>
+
+</div>
+
+<script>
+  /* ============================================
+     DATA MODEL
+     ============================================ */
+  const CONFIGS = {
+    'pro7i-5080': {
+      name: 'Legion Pro 7i / RTX 5080',
+      buyBelow: 2199,
+      walkAbove: 2500,
+      rank: 1
+    },
+    'pro5i-5070ti': {
+      name: 'Legion Pro 5i / RTX 5070 Ti',
+      buyBelow: 1799,
+      walkAbove: 2100,
+      rank: 2
+    },
+    'proart-5070': {
+      name: 'ASUS ProArt P16 / RTX 5070',
+      buyBelow: 2299,
+      walkAbove: 2500,
+      rank: 3
+    }
+  };
+
+  const STORAGE_KEY = 'lily_laptop_price_log_v1';
+  let log = [];
+
+  /* ============================================
+     INIT
+     ============================================ */
+  document.addEventListener('DOMContentLoaded', () => {
+    loadLog();
+    setTodayDate();
+    updateHeaderStats();
+    renderLogTable();
+    renderChart();
+    renderSchedule();
+    updateDecisionEngine();
+    updateAlertBar();
+  });
+
+  function setTodayDate() {
+    const d = new Date();
+    const display = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+    document.getElementById('today-date').textContent = display.toUpperCase();
+    document.getElementById('in-date').value = d.toISOString().split('T')[0];
+  }
+
+  function loadLog() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      log = raw ? JSON.parse(raw) : [];
+    } catch(e) { log = []; }
+  }
+
+  function saveLog() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(log));
+  }
+
+  /* ============================================
+     ENTRY MANAGEMENT
+     ============================================ */
+  function addEntry() {
+    const config = document.getElementById('in-config').value;
+    const retailer = document.getElementById('in-retailer').value;
+    const price = parseFloat(document.getElementById('in-price').value);
+    const date = document.getElementById('in-date').value;
+
+    if (!price || price <= 0) {
+      alert('Enter a valid price.');
+      return;
+    }
+
+    const entry = {
+      id: Date.now(),
+      date, config, retailer, price,
+      timestamp: new Date().toISOString()
+    };
+
+    log.unshift(entry);
+    saveLog();
+
+    document.getElementById('in-price').value = '';
+    refresh();
+
+    // Celebrate if this hits buy target
+    const cfg = CONFIGS[config];
+    if (price <= cfg.buyBelow) {
+      setTimeout(() => {
+        alert(`🎯 BUY TRIGGER HIT!\n\n${cfg.name} at $${price} is below your buy target of $${cfg.buyBelow}.\n\nYou should pull the trigger.`);
+      }, 100);
+    }
+  }
+
+  function deleteEntry(id) {
+    log = log.filter(e => e.id !== id);
+    saveLog();
+    refresh();
+  }
+
+  function clearAll() {
+    if (!confirm('Clear all logged prices? This cannot be undone.')) return;
+    log = [];
+    saveLog();
+    refresh();
+  }
+
+  function refresh() {
+    updateHeaderStats();
+    renderLogTable();
+    renderChart();
+    updateDecisionEngine();
+    updateAlertBar();
+  }
+
+  /* ============================================
+     RENDERING
+     ============================================ */
+  function updateHeaderStats() {
+    document.getElementById('stat-entries').textContent = log.length;
+
+    if (log.length === 0) {
+      document.getElementById('stat-lowest').textContent = '—';
+      document.getElementById('stat-best-config').textContent = 'No entries yet';
+    } else {
+      const lowest = log.reduce((min, e) => e.price < min.price ? e : min, log[0]);
+      document.getElementById('stat-lowest').textContent = '$' + lowest.price.toLocaleString();
+      document.getElementById('stat-best-config').textContent = CONFIGS[lowest.config].name;
+    }
+
+    // Days until order-by (May 1). Deadline is May 10 classes, order 4-7 days before for shipping.
+    const orderBy = new Date('2026-05-01');
+    const today = new Date();
+    const diff = Math.ceil((orderBy - today) / (1000 * 60 * 60 * 24));
+    document.getElementById('stat-days-left').textContent = diff > 0 ? diff : '0';
+  }
+
+  function verdictFor(entry) {
+    const cfg = CONFIGS[entry.config];
+    if (entry.price <= cfg.buyBelow) return 'buy';
+    if (entry.price <= cfg.walkAbove) return 'watch';
+    return 'pass';
+  }
+
+  function renderLogTable() {
+    const body = document.getElementById('log-body');
+    if (log.length === 0) {
+      body.innerHTML = '<tr><td colspan="7" class="empty-state">No prices logged yet. Start by clicking a retailer link above and logging what you see.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = log.map(e => {
+      const cfg = CONFIGS[e.config];
+      const verdict = verdictFor(e);
+      const diff = e.price - cfg.buyBelow;
+      const diffStr = diff <= 0
+        ? `<span style="color:var(--moss); font-weight:700;">$${Math.abs(diff).toLocaleString()} below buy</span>`
+        : `<span style="color:var(--muted);">+$${diff.toLocaleString()} over target</span>`;
+
+      const dateFmt = new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' });
+
+      return `<tr class="status-${verdict}">
+        <td class="mono">${dateFmt}</td>
+        <td>${cfg.name}</td>
+        <td class="mono">${e.retailer}</td>
+        <td class="price">$${e.price.toLocaleString()}</td>
+        <td class="mono" style="font-size:11px;">${diffStr}</td>
+        <td><span class="status-pill ${verdict}">${verdict}</span></td>
+        <td><button class="secondary" onclick="deleteEntry(${e.id})" style="padding:3px 8px;">×</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  /* ============================================
+     CHART
+     ============================================ */
+  let chart;
+  function renderChart() {
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    if (chart) chart.destroy();
+
+    // Group by config, sort by date
+    const datasets = Object.entries(CONFIGS).map(([key, cfg], idx) => {
+      const entries = log
+        .filter(e => e.config === key)
+        .sort((a,b) => a.date.localeCompare(b.date));
+
+      const colors = ['#b8451f', '#1a3d5c', '#4a6741'];
+      return {
+        label: cfg.name,
+        data: entries.map(e => ({ x: e.date, y: e.price })),
+        borderColor: colors[idx],
+        backgroundColor: colors[idx] + '22',
+        borderWidth: 2.5,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        tension: 0.2,
+        fill: false
+      };
+    });
+
+    // Target lines
+    const allPrices = log.map(e => e.price);
+    const minY = allPrices.length ? Math.min(...allPrices, 1700) - 100 : 1600;
+    const maxY = allPrices.length ? Math.max(...allPrices, 2600) + 100 : 2700;
+
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: { datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              font: { family: "'JetBrains Mono', monospace", size: 11 },
+              color: '#0f1419',
+              padding: 16,
+              usePointStyle: true
+            }
+          },
+          tooltip: {
+            backgroundColor: '#0f1419',
+            titleFont: { family: "'Fraunces', serif", size: 13, weight: '700' },
+            bodyFont: { family: "'JetBrains Mono', monospace", size: 11 },
+            padding: 12,
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: $${ctx.parsed.y.toLocaleString()}`
+            }
+          },
+          annotation: {}
+        },
+        scales: {
+          x: {
+            type: 'category',
+            ticks: {
+              font: { family: "'JetBrains Mono', monospace", size: 10 },
+              color: '#6b6558'
+            },
+            grid: { color: 'rgba(26, 61, 92, 0.1)' }
+          },
+          y: {
+            min: minY,
+            max: maxY,
+            ticks: {
+              font: { family: "'JetBrains Mono', monospace", size: 10 },
+              color: '#6b6558',
+              callback: v => '$' + v.toLocaleString()
+            },
+            grid: { color: 'rgba(26, 61, 92, 0.1)' }
+          }
+        }
+      }
+    });
+  }
+
+  /* ============================================
+     DECISION ENGINE
+     ============================================ */
+  function updateDecisionEngine() {
+    const verdict = document.getElementById('decision-verdict');
+    const reasoning = document.getElementById('decision-reasoning');
+
+    if (log.length === 0) {
+      verdict.textContent = 'Start tracking';
+      reasoning.textContent = 'Log at least 3 prices across different days before making a decision. Deeper discounts appear mid-week and around major sales events.';
+      return;
+    }
+
+    // Find best buy-eligible entry
+    const buyCandidates = log.filter(e => e.price <= CONFIGS[e.config].buyBelow);
+    if (buyCandidates.length > 0) {
+      const best = buyCandidates.reduce((min, e) => e.price < min.price ? e : min, buyCandidates[0]);
+      const cfg = CONFIGS[best.config];
+      verdict.innerHTML = `Pull the trigger.`;
+      reasoning.innerHTML = `<strong style="color:#f5f1e8;">${cfg.name}</strong> at <strong style="color:#90c77a;">$${best.price.toLocaleString()}</strong> (${best.retailer}) is below your buy target of $${cfg.buyBelow.toLocaleString()}. This is a genuine good deal. Log in, verify cart total one more time, add extended warranty, check out.`;
+      return;
+    }
+
+    // Otherwise lowest price overall
+    const lowest = log.reduce((min, e) => e.price < min.price ? e : min, log[0]);
+    const cfg = CONFIGS[lowest.config];
+    const gap = lowest.price - cfg.buyBelow;
+
+    if (gap <= 150) {
+      verdict.textContent = 'Close. Check daily.';
+      reasoning.textContent = `${cfg.name} is $${gap.toLocaleString()} above your buy target. A typical Lenovo promo swing covers that gap. Keep checking mornings and evenings.`;
+    } else if (log.length < 3) {
+      verdict.textContent = 'Keep logging.';
+      reasoning.textContent = `You've logged ${log.length} price${log.length === 1 ? '' : 's'}. Need at least 3 across different days to establish a real baseline.`;
+    } else {
+      const classStart = new Date('2026-05-10');
+      const orderByDate = new Date('2026-05-01');
+      const daysToOrder = Math.ceil((orderByDate - new Date()) / (1000 * 60 * 60 * 24));
+      if (daysToOrder <= 7) {
+        verdict.textContent = 'Time pressure. Buy best option.';
+        reasoning.textContent = `Order-by date (May 1) is in ${daysToOrder} days. Your lowest logged is ${cfg.name} at $${lowest.price.toLocaleString()}. Ordering today means delivery in time for May 10 classes. The few dollars you might save aren't worth risking her missing week one.`;
+      } else {
+        verdict.textContent = 'Keep watching.';
+        reasoning.textContent = `Best logged: ${cfg.name} at $${lowest.price.toLocaleString()} — still $${gap.toLocaleString()} above buy target. Wait for a bigger swing.`;
+      }
+    }
+  }
+
+  /* ============================================
+     ALERT BAR
+     ============================================ */
+  function updateAlertBar() {
+    const bar = document.getElementById('alertBar');
+    const buyEntries = log.filter(e => e.price <= CONFIGS[e.config].buyBelow);
+
+    if (buyEntries.length > 0) {
+      const best = buyEntries.reduce((min, e) => e.price < min.price ? e : min, buyEntries[0]);
+      const cfg = CONFIGS[best.config];
+      bar.className = 'alert-bar active trigger';
+      bar.innerHTML = `🎯 <strong>BUY TRIGGER ACTIVE</strong> &nbsp;&nbsp;·&nbsp;&nbsp; ${cfg.name} at <strong>$${best.price.toLocaleString()}</strong> (${best.retailer}) beats your $${cfg.buyBelow.toLocaleString()} target. Order today.`;
+    } else if (log.length >= 5) {
+      const lowest = log.reduce((min, e) => e.price < min.price ? e : min, log[0]);
+      const cfg = CONFIGS[lowest.config];
+      if (lowest.price - cfg.buyBelow <= 100) {
+        bar.className = 'alert-bar active';
+        bar.innerHTML = `◈ Close to target. Best: ${cfg.name} at $${lowest.price.toLocaleString()} — just $${lowest.price - cfg.buyBelow} over target.`;
+      } else {
+        bar.className = 'alert-bar';
+      }
+    } else {
+      bar.className = 'alert-bar';
+    }
+  }
+
+  /* ============================================
+     15-DAY SCHEDULE (Fri Apr 17 → Fri May 1 order-by)
+     ============================================ */
+  function renderSchedule() {
+    // Build schedule from actual dates. Start today (Fri Apr 17). End Fri May 1 order-by.
+    const start = new Date('2026-04-17');
+    const tasks = [
+      { label: 'Fri · Setup',         task: 'Verify Lily\'s student status via ID.me at Lenovo.com. Create Rewards account. Bookmark this dashboard.' },
+      { label: 'Sat · Baseline',      task: 'Log current price on all 3 configs across Lenovo, Amazon, and Best Buy. Saturday flash sales common.' },
+      { label: 'Sun · Confirm',       task: 'Check in cart (not just on page). Log evening price. Establish baseline variance.' },
+      { label: 'Mon · New Week',      task: 'New promo week begins. Check lenovo.com/us/en/d/deals/lenovo-coupon-codes for code rotation.' },
+      { label: 'Tue · Drop Day',      task: 'Lenovo often launches fresh eCoupons on Tuesday. Prime check day — log morning AND evening.' },
+      { label: 'Wed · Hold',          task: 'Quick check. Mid-week pricing typically stable. Log if material change.' },
+      { label: 'Thu · Mid-Watch',     task: 'Review chart. If consistently $200+ above target, call 1-855-253-6686 for Amazon price match.' },
+      { label: 'Fri · Weekend Prep',  task: 'End of week 1. If any config hits buy target today, pull trigger — don\'t wait for weekend.' },
+      { label: 'Sat · Flash Sales',   task: 'Last full weekend of watch window. Check twice daily. Best odds of deep discount.' },
+      { label: 'Sun · Decision Zone', task: 'Sunday night review. If best option is within $100 of target, order Monday.' },
+      { label: 'Mon · Pressure Up',   task: 'Only 6 days to order-by. If no trigger yet, call Lenovo for price match vs. Amazon.' },
+      { label: 'Tue · Last Coupon',   task: 'Final Tuesday eCoupon refresh. This is your last natural opportunity for a price drop.' },
+      { label: 'Wed · Final Push',    task: 'Confirm shipping address, ETA in cart. Check for last-minute doorbusters.' },
+      { label: 'Thu · Last Call',     task: 'If nothing hit buy target, order best logged option TODAY at walk-above price. Don\'t wait.' },
+      { label: 'Fri · ORDER BY',      task: 'MAY 1 — HARD ORDER-BY DATE. Order today. Add 3-year Premium Care. Expedited shipping. 4-7 business days arrives before May 10.' },
+    ];
+
+    const grid = document.getElementById('schedule-grid');
+    grid.innerHTML = tasks.map((t, i) => {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+      const isOrderBy = i === 14;
+
+      let extraStyle = '';
+      if (isOrderBy) extraStyle = 'background: var(--rust); color: var(--paper);';
+      else if (isWeekend) extraStyle = 'background: var(--cream);';
+
+      const numColor = isOrderBy ? 'color: var(--paper);' : '';
+      const labelColor = isOrderBy ? 'color: var(--gold);' : '';
+
+      return `
+      <div class="day-block" style="${extraStyle}">
+        <div class="day-num" style="${numColor}">${String(i+1).padStart(2, '0')}</div>
+        <div class="day-label" style="${labelColor}">${dateStr} · ${t.label}</div>
+        <div class="day-task">${t.task}</div>
+      </div>
+    `;
+    }).join('');
+  }
+
+  /* ============================================
+     EXPORT
+     ============================================ */
+  function exportCSV() {
+    if (log.length === 0) {
+      alert('No entries to export.');
+      return;
+    }
+    const header = 'Date,Configuration,Retailer,Price,Verdict\n';
+    const rows = log.map(e => {
+      const cfg = CONFIGS[e.config];
+      return `${e.date},"${cfg.name}","${e.retailer}",${e.price},${verdictFor(e)}`;
+    }).join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lily-laptop-pricewatch-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>
